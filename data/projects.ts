@@ -1,5 +1,20 @@
 export const projects = [
   {
+    id: 7,
+    color: '#f59e0b',
+    label: '메캉 (부캉커머스몰)',
+    desc: 'AWS 기반 쇼핑몰 구축 및 보안 위협 대응 체계 (8인 팀 프로젝트)',
+    longDesc: '웹 인프라·WAF·보안 자동화를 담당했습니다. 쇼핑몰 웹 소스 작성과 AWS 배포 환경 구성에 참여하고, 쇼핑몰·관리자·SIEM의 Web ACL을 3개로 분리해 서비스별로 다른 접근 정책을 적용했습니다. 또한 담당자가 위협 IP 목록(CSV)을 S3에 올리면 Lambda가 검증한 뒤 WAF IP Set에 반영하고 결과를 Slack으로 알리는 자동화를 구현했습니다.',
+    troubleShooting: {
+      title: '공격 검사를 건너뛰지 않는 관리자 접근 통제',
+      problem: '관리자 화면을 사무실에서만 접속하게 하려고 사무실 IP를 Allow하면, 이후의 관리형 규칙 검사를 건너뛰어 사무실에서 보낸 공격이 통과할 수 있었습니다.',
+      solution: 'Allow 대신 "사무실 IP가 아니면 Block"하는 규칙으로 구성해, 접근은 사무실로 제한하면서 내부 요청도 공격 검사를 받도록 했습니다. 시험 IP를 넣고 빼며 허용·차단을 확인하고, 차단 로그의 종료 규칙명으로 차단 원인을 검증했습니다.',
+    },
+    tech: ['AWS WAF', 'CloudFront', 'ALB', 'EC2', 'RDS (MariaDB)', 'S3', 'Lambda', 'Node.js'],
+    image: '/project_img/project_07.webp',
+  },
+
+  {
     id: 1,
     color: '#3b82f6',
     label: 'Ardeo Shop',
