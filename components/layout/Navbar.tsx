@@ -88,7 +88,8 @@ export default function Navbar() {
               focus:outline-none
               z-[60]
             "
-            aria-label="Toggle mobile menu"
+            aria-label="메뉴 열기 및 닫기"
+            aria-expanded={isOpen}
           >
             {/* 메뉴 상태에 따라 아이콘 전환 */}
             {isOpen ? <X size={28} /> : <Menu size={28} />}

@@ -24,7 +24,7 @@ export default function TopButton() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,             // 페이지 최상단
-      behavior: "smooth", // 부드러운 스크롤 효과
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', // 부드러운 스크롤 효과
     });
   };
 

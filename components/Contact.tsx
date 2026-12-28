@@ -2,16 +2,25 @@
 
 import { motion } from 'framer-motion';                   // 애니메이션 효과를 위한 라이브러리 불러옴
 import { Mail, Copy, CheckCircle2 } from 'lucide-react';  // 아이콘 라이브러리
-import { useState } from 'react';                         // React Hook
+import { useEffect, useRef, useState } from 'react';                         // React Hook
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);  // 이메일 복사 여부 상태
+  const [status, setStatus] = useState<'idle' | 'copying' | 'copied' | 'failed'>('idle');
+  const timer = useRef<number | undefined>(undefined);
   const email = 'so0733@naver.com';
 
-  const handleCopy = () => {                    // 이메일 주소 복사 핸들러
-    navigator.clipboard.writeText(email);       // 클립보드에 이메일 복사
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);   // 2초 후 다시 기본 상태로 복귀
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const handleCopy = async () => {
+    window.clearTimeout(timer.current);
+    setStatus('copying');
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus('copied');
+      timer.current = window.setTimeout(() => setStatus('idle'), 2000);
+    } catch {
+      setStatus('failed');
+    }
   };
 
   return (
@@ -37,7 +46,7 @@ export default function Contact() {
             bg-[#0b1020]/90
             backdrop-blur-xl
             border border-white/10
-            p-12
+            p-5 sm:p-12
             text-center text-white
             shadow-2xl
           "
@@ -99,7 +108,7 @@ export default function Contact() {
                 flex items-center gap-2
                 rounded-full
                 gradient-bg
-                px-10 py-4
+                px-5 sm:px-10 py-4
                 text-lg font-bold text-white
                 shadow-lg
                 transition-shadow
@@ -113,6 +122,7 @@ export default function Contact() {
             {/* 이메일 복사 */}
             <motion.button
               onClick={handleCopy}
+              disabled={status === 'copying'} aria-live="polite"
               whileHover={{
                 scale: 1.05,
                 backgroundColor: 'rgba(255,255,255,0.15)',
@@ -123,13 +133,13 @@ export default function Contact() {
                 rounded-full
                 border border-white/20
                 bg-white/5
-                px-10 py-4
+                px-5 sm:px-10 py-4
                 text-lg font-bold
                 backdrop-blur-sm
                 transition-colors
               "
             >
-              {copied ? (
+              {status === 'copied' ? (
                 <>
                   <CheckCircle2 size={20} className="text-green-400" />
                   <span className="text-green-400">
@@ -143,6 +153,9 @@ export default function Contact() {
                 </>
               )}
             </motion.button>
+            {status === 'failed' && (
+              <p role="alert" className="break-all">직접 복사해주세요. <span className="select-all">{email}</span></p>
+            )}
           </motion.div>
         </div>
       </motion.div>

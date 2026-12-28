@@ -1,4 +1,3 @@
-'use client'; // 이 컴포넌트는 브라우저에서 동작함
 
 import Image from 'next/image'; // 이미지 최적화 컴포넌트
 
@@ -45,7 +44,7 @@ export default function About() {
                 src="/profile.png"
                 alt="소철현 프로필 사진"
                 fill
-                priority
+                sizes="(max-width: 640px) 80vw, 420px"
                 className="
                   object-cover
                   transition-all duration-700
