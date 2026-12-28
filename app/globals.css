@@ -1,13 +1,18 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* 디자인 토큰(색상, 반경 등) 정의 */
-@theme {
+@theme inline {
   --color-primary: #6a8fe7;         /* 메인 컬러 */
   --color-primary-light: #8ec5fc;   /* 보조 컬러1 */
   --color-primary-soft: #e0c3fc;    /* 보조 컬러2 */
   
-  --background: var(--bg);          /* 현재 테마 배경*/
-  --foreground: var(--text);        /* 현재 테마 텍스트 */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-border: var(--border);
+  --color-bg-soft: var(--bg-soft);
+  --color-text-muted: var(--text-muted);
+
   
   --radius-card: 1rem;              /* 카드 UI 공통 라운드 값 */
 }
@@ -84,7 +89,25 @@
     @apply py-20 px-5 max-w-7xl mx-auto;
   }
   
-  * {
-    cursor: none;
+
+}
+html { scroll-padding-top: 5rem; }
+:focus-visible { outline: 3px solid #5489ff; outline-offset: 3px; }
+.custom-pointer { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.cursor-ready:not(:has(dialog[open])) {
+    &, & * { cursor: none; }
+    & .custom-pointer { display: block; }
   }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+  .skill:not(:hover):not(:focus-within) .skill-description {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
 }

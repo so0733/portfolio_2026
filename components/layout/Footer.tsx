@@ -1,26 +1,25 @@
-'use client'; // 이 컴포넌트는 브라우저에서 동작함
 
 import { Github, Send } from 'lucide-react';  // 아이콘 라이브러리
 
+/* Notion 커스텀 아이콘 */
+const NotionIcon = () => (
+  <span
+    className="
+      flex items-center justify-center
+      h-5 w-5
+      rounded-[2px]
+      border-2 border-current
+      text-[12px] font-black
+      leading-none
+      select-none
+    "
+  >
+    N
+  </span>
+);
+
 export default function Footer() {
   const currentYear = new Date().getFullYear(); // 현재 연도를 자동으로 계산
-
-  /* Notion 커스텀 아이콘 */
-  const NotionIcon = () => (
-    <span
-      className="
-        flex items-center justify-center
-        h-5 w-5
-        rounded-[2px]
-        border-2 border-current
-        text-[12px] font-black
-        leading-none
-        select-none
-      "
-    >
-      N
-    </span>
-  );
 
   /* 소셜 링크 데이터 */
   const socialLinks = [

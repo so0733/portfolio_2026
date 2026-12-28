@@ -1,4 +1,3 @@
-'use client'; // 이 컴포넌트는 브라우저에서 동작함
 
 // 메인 페이지를 구성하는 섹션 단위 컴포넌트
 import About from "@/components/About";
@@ -60,7 +59,7 @@ export default function Home() {
         </div>
 
         {/* 메인 콘텐츠 영역 */}
-        <main className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 lg:px-24">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-8 md:px-16 lg:px-24">
           <div className="max-w-4xl space-y-8 text-left">
             
             {/* 직무 타이틀 */}
@@ -77,7 +76,7 @@ export default function Home() {
                 동작하는 코드를 넘어,
               </span>
 
-              <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="flex flex-wrap items-baseline gap-x-2">
                 {/* leading을 살짝 더 줄여서 윗줄과의 간격을 좁혔습니다 */}
                 <span className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[1.1] text-[var(--text)]">
                   이유 있는{" "}
@@ -88,7 +87,7 @@ export default function Home() {
                 <span className="text-2xl sm:text-4xl md:text-5xl font-light text-[var(--text-muted)] tracking-tight leading-none">
                   를 설계합니다<span className="text-primary">.</span>
                 </span>
-              </div>
+              </span>
             </h1>
 
             {/* 자기소개 문단 */}
@@ -109,7 +108,7 @@ export default function Home() {
               입니다.
             </p>
           </div>
-        </main>
+        </div>
         
         {/* 스크롤 유도 아이콘 */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">

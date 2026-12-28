@@ -7,10 +7,14 @@ import Navbar from "@/components/layout/Navbar";              // 상단 고정 �
 import ThemeToggle from "@/components/common/ThemeToggle";    // 다크/라이트 모드 전환 버튼
 import TopButton from "@/components/common/TopButton";        // 스크롤 상단 이동 버튼
 
-export const metadata: Metadata = { // 페이지 기본 메타데이터 설정
-  title: "Portfolio 2026",
-  description:
-    "Aspiring developer portfolio focused on clean architecture, performance optimization, and continuous growth.",
+import { site } from './site';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: '/' },
+  openGraph: { ...site, type: 'website', locale: 'ko_KR' },
 };
 
 export default function RootLayout({

@@ -17,7 +17,7 @@ const ScrollLine: React.FC<ScrollLineProps> = ({
   speed = 20,
 }) => {
 
-  const duplicatedItems = [...items, ...items, ...items]; // 무한 스크롤을 자연스럽게 만들기 위해 아이템을 여러 번 복제  
+  const duplicatedItems = [...items, ...items, ...items, ...items]; // 무한 스크롤을 자연스럽게 만들기 위해 아이템을 여러 번 복제
   const isLeft = direction === "left";                    // 왼쪽 이동인지 오른쪽 이동인지 판별
 
   return (
@@ -36,10 +36,10 @@ const ScrollLine: React.FC<ScrollLineProps> = ({
         
         {/* 이동 애니메이션 */}
         <motion.div
-          className="flex"
+          className="flex motion-reduce:!transform-none"
 
           animate={{
-            x: isLeft ? [0, -1000] : [-1000, 0],
+            x: isLeft ? ['0%', '-50%'] : ['-50%', '0%'],
           }}
 
           transition={{
@@ -91,7 +91,7 @@ const ScrollTextLines: React.FC = () => {
   const line4 = ["GitHub", "Vite", "Vercel"];
 
   return (
-    <section className="w-full overflow-hidden py-20">
+    <section aria-hidden="true" className="w-full overflow-hidden py-20">
       <div className="flex flex-col gap-4">
         
         {/* 왼쪽 → 오른쪽 방향 */}

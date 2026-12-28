@@ -24,8 +24,13 @@ export default function CustomCursor() {
   const CURSOR_COLOR = '#E8DCC8'; // 커서 색상
 
   useEffect(() => {
+    const root = document.documentElement;
+    const reset = () => root.classList.remove('cursor-ready');
+    document.addEventListener('mouseleave', reset);
+    window.addEventListener('blur', reset);
     /* 마우스 이동 시 커서 좌표 갱신 */
     const moveCursor = (e: MouseEvent) => {
+      root.classList.add('cursor-ready');
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
     };
@@ -37,16 +42,7 @@ export default function CustomCursor() {
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
 
-      if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('.card') ||
-        target.closest('button')
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
-      }
+      setIsHovered(Boolean(target.closest('a, button, .card')));
     };
 
     /* 브라우저 윈도우 전체에 이벤트 리스너 등록 */
@@ -57,6 +53,9 @@ export default function CustomCursor() {
 
     /* 컴포넌트가 사라질 때 메모리 누수 방지를 위해 이벤트 제거 */
     return () => {
+      reset();
+      document.removeEventListener('mouseleave', reset);
+      window.removeEventListener('blur', reset);
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
@@ -68,7 +67,7 @@ export default function CustomCursor() {
     <>
       {/* 바깥쪽 원 */}
       <motion.div
-        className="fixed top-0 left-0 w-6 h-6 rounded-full pointer-events-none z-[9999] mix-blend-difference"
+        aria-hidden="true" className="custom-pointer fixed top-0 left-0 w-6 h-6 rounded-full pointer-events-none z-[9999] mix-blend-difference"
         style={{
           translateX: cursorXSpring,
           translateY: cursorYSpring,
@@ -84,7 +83,7 @@ export default function CustomCursor() {
 
       {/* 안쪽 원 */}
       <motion.div
-        className="fixed top-0 left-0 w-1 h-1 rounded-full pointer-events-none z-[9999]"
+        aria-hidden="true" className="custom-pointer fixed top-0 left-0 w-1 h-1 rounded-full pointer-events-none z-[9999]"
         style={{
           translateX: cursorX,
           translateY: cursorY,
